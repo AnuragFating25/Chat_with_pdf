@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Chatbot</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── App Shell ─────────────────────────────────────────── -->
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="logo">📄 PDF Chat</span>
+      </div>
+
+      <div class="upload-section">
+        <p class="upload-label">Upload a PDF to get started</p>
+
+        <!-- Hidden real file input -->
+        <input
+          type="file"
+          id="pdfInput"
+          accept=".pdf"
+          style="display:none"
+        />
+
+        <!-- Styled upload button -->
+        <button class="btn btn-upload" id="uploadBtn">
+          ⬆ Choose PDF
+        </button>
+
+        <!-- Shows selected filename -->
+        <span class="file-name" id="fileName">No file chosen</span>
+
+        <!-- Status bar shown after upload -->
+        <div class="upload-status" id="uploadStatus"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p class="session-label">Session ID:</p>
+        <p class="session-id" id="sessionDisplay"></p>
+      </div>
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="chat-area">
+
+      <!-- Message list -->
+      <div class="messages" id="messages">
+        <div class="welcome-message">
+          <h2>👋 Hello!</h2>
+          <p>Upload a PDF using the sidebar, then ask me anything about it.</p>
+          <p>You can also chat without a PDF — I'll answer from general knowledge.</p>
+        </div>
+      </div>
+
+      <!-- Input bar -->
+      <div class="input-bar">
+        <textarea
+          id="queryInput"
+          placeholder="Ask a question about your PDF…"
+          rows="1"
+        ></textarea>
+        <button class="btn btn-send" id="sendBtn">Send ➤</button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
